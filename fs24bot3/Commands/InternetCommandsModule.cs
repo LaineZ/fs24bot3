@@ -124,37 +124,6 @@ public sealed class InternetCommandsModule : ModuleBase<CommandProcessor.CustomC
         }
     }
 
-
-    [Command("cur", "currency", "coin")]
-    [Description("Конвертер валют")]
-    public async Task Currency(float amount = 1, string codeFirst = "USD", string codeSecond = "RUB", string bankProvider = "")
-    {
-        var resp = await Context.HttpTools.GetResponseAsync
-            ("https://api.exchangerate.host/latest?base=" + codeFirst + "&amount=" + amount + "&symbols=" + codeSecond + "&format=csv&source=" + bankProvider);
-
-
-        resp.EnsureSuccessStatusCode();
-
-        // "code","rate","base","date"
-        // "RUB","82,486331","USD","2022-04-07" -- this
-        try
-        {
-            string currency = resp.Content.ReadAsStringAsync().Result.Split("\n")[1];
-            var info = currency.Split("\",\"");
-            string gotConvCode = info[0].Replace("\"", "");
-            string valueString = info[1].Replace("\"", "");
-            string gotCode = info[2].Replace("\"", "");
-
-            if (valueString == "NaN") { valueString = "∞"; }
-
-            await Context.SendMessage(bankProvider.ToUpper() + ": " + amount + " " + gotCode + " -> " + valueString + " " + gotConvCode);
-        }
-        catch (IndexOutOfRangeException)
-        {
-            await Context.SendSadMessage();
-        }
-    }
-
     [Command("stocks", "stock")]
     [Description("Акции. параметр lookUpOnlySymbol позволяет сразу искать акцию по символу, а не названию компании")]
     public async Task Stocks(string stock = "AAPL", bool lookUpOnlySymbol = true)
@@ -196,15 +165,6 @@ public sealed class InternetCommandsModule : ModuleBase<CommandProcessor.CustomC
 
         await Context.SendMessage(
             $"({lookup.description}) {lookup.symbol} [b]{stockObj.c} USD[r] (низ: [red]{stockObj.l} [r]/ выс: [green]{stockObj.h})");
-    }
-
-    [Command("curcmp", "currencycomapre", "currencycomp", "curcompare", "ccmp")]
-    public async Task CurrencyCompare(float amount = 1, string codeFirst = "USD", string codeSecond = "RUB")
-    {
-        foreach (string bank in new string[] { "boc", "nbu", "bnro", "nob" })
-        {
-            await Currency(amount, codeFirst, codeSecond, bank);
-        }
     }
 
     [Command("wh", "wikihow")]

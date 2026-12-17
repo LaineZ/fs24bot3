@@ -89,6 +89,7 @@ public sealed class BandcampCommandsModule : ModuleBase<CommandProcessor.CustomC
     }
 
     [Command("bcr", "bcd", "bcdisc", "bandcampdiscover", "bcdiscover")]
+    [Disabled]
     [Description("Поиск по тегам на сайте bandcamp.com")]
     [Remarks("Через пробел вводятся теги поиска, также доступны функции:\n" +
              "page:Number - Страница поиска; max:Number - Максимальная глубина поиска; format:string - Формат носителя: cd, cassete, vinyl, all; sort:string - Сортировка: pop, date; location:Number - ID локации")]
