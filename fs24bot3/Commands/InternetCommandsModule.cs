@@ -326,8 +326,8 @@ public sealed class InternetCommandsModule : ModuleBase<CommandProcessor.CustomC
         double ping = server.Ping();
 
         await Context.SendMessage(Context.Channel,
-        $"[b]{ipaddr}[r]: " +
-        $"({status.Version.Name}): Игроки: [b]{status.Players.Online}/{status.Players.Max}[r] [green]Пинг: {ping} мс");
+        $"[b]Сервер:[r] {ipaddr} " +
+        $"[b]Версия:[r] {status.Version.Name} [b]Игроки:[r] {status.Players.Online}/{status.Players.Max} [b]Пинг:[r] {(uint)Math.Floor(ping)} мс");
     }
 
     [Command("oweather", "openweather", "openweathermap")]
